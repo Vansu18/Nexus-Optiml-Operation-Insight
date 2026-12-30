@@ -1,0 +1,29 @@
+NEXUS OptiML 2026 — Operation Insight
+
+Team: OptiTwins
+
+1. Objective
+
+The objective is to predict the probability that each test order line is returned. The submission contains the columns `order_line_id` and `returned`, where `returned` contains the predicted return probability.
+
+2. Data Preparation and Features
+
+The pipeline combines order-line data with customer, product, store, and calendar tables using their relevant identifiers. It performs data cleaning and feature engineering for order timing and customer-, product-, store-, and order-level attributes. Categorical values are encoded for model use. Time-safe target-encoding features are calculated using historical training labels for training rows and available training labels for test rows. Test target labels are not used.
+
+3. Model and Training
+
+The training script uses scikit-learn's `HistGradientBoostingClassifier` with `max_iter=220`, `learning_rate=0.08`, `max_leaf_nodes=63`, `min_samples_leaf=100`, and `l2_regularization=1.0`. By default, it samples up to 900,000 training rows using `random_state=0`, fits the model, and predicts probabilities for the test dataset. The output is checked against `sample_submission.csv` for matching row count and `order_line_id` coverage.
+
+4. Validation Method and Results
+
+A separate validation split and evaluation metric for this exact final pipeline have not been confirmed. Therefore, no validation score is reported. The submission's row count and identifier coverage are checked against the sample submission to verify output consistency; this check does not measure predictive performance.
+
+5. Team Contributions
+
+Richa RajeshKumar Jagani: Contributed to the team's competition solution and preparation of the submission package.
+
+Vanshika Shah: Contributed to the team's competition solution and collaborative development of the submission package.
+
+6. Reproducibility
+
+The submission package includes the source code, dependency requirements, the selected Kaggle submission file, and the fitted model used to generate the predictions. The submission file is included without modifying its values. Environment-specific data paths are documented in README.txt
